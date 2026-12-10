@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#100d18">
+  <title>The Werewolf Lobby</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="ambient"></div>
+  <header class="topbar">
+    <a class="brand" href="#"><span class="brand-mark">☾</span><span>THE <b>WEREWOLF</b> LOBBY</span></a>
+    <span class="version">V 2.0 · BETA</span>
+  </header>
+
+  <main class="shell">
+    <section class="hero">
+      <p class="eyebrow">A SOCIAL DEDUCTION GAME TOOL</p>
+      <h1>Trust no one.<br><em>Not even yourself.</em></h1>
+      <p class="muted">Buat lobby, undang pemain, dan bagikan role secara rahasia.</p>
+    </section>
+
+    <div id="notice" class="notice hidden" role="status"></div>
+
+    <section id="homeView" class="panel">
+      <div class="panel-heading">
+        <div><p class="eyebrow">WELCOME, MODERATOR</p><h2>Mulai permainan</h2></div>
+        <span class="moon">☽</span>
+      </div>
+      <div class="home-grid">
+        <button class="choice-card" id="showCreate"><span class="choice-icon">⚔</span><strong>Buat Game</strong><small>Atur pemain dan role untuk sesi baru.</small></button>
+        <button class="choice-card" id="showJoin"><span class="choice-icon">♟</span><strong>Gabung Game</strong><small>Masukkan kode lobby yang diberikan moderator.</small></button>
+      </div>
+      <p class="footnote">Setiap game memiliki kode lobby sendiri. Role hanya dapat dilihat oleh pemain yang menerimanya.</p>
+    </section>
+
+    <section id="createView" class="panel hidden">
+      <button class="back" data-back>← Kembali</button>
+      <p class="eyebrow">MODERATOR SETUP</p><h2>Rancang permainan</h2>
+      <label>Jumlah pemain<input id="playerCount" type="number" min="3" max="30" value="8"></label>
+      <div class="section-line"><span>Daftar role</span><button class="text-button" id="addRole">＋ Tambah role</button></div>
+      <p class="muted small">Setiap nama role hanya boleh dipakai sekali.</p>
+      <div id="roleRows" class="role-rows"></div>
+      <div class="totals"><span>Total role <b id="roleTotal">0</b></span><span id="roleCheck" class="muted">Sesuaikan dengan jumlah pemain.</span></div>
+      <button class="primary" id="createGame">BUAT LOBBY <span>↗</span></button>
+    </section>
+
+    <section id="joinView" class="panel hidden">
+      <button class="back" data-back>← Kembali</button>
+      <p class="eyebrow">PLAYER REGISTRATION</p><h2>Masuk ke lobby</h2>
+      <label>Kode game<input id="joinCode" placeholder="Contoh: WOLF-7K2P" maxlength="12"></label>
+      <label>Nama pemain<input id="playerName" placeholder="Masukkan nama kamu" maxlength="24"></label>
+      <button class="primary" id="joinGame">GABUNG LOBBY <span>↗</span></button>
+    </section>
+
+    <section id="moderatorView" class="panel hidden">
+      <div class="lobby-top"><div><p class="eyebrow">MODERATOR LOBBY</p><h2 id="modGameCode">—</h2></div><span id="gameStatus" class="status">WAITING</span></div>
+      <div class="share-box">
+        <span>Kode lobby</span><strong id="shareCode">—</strong>
+        <span class="invite-label">Link undangan pemain</span>
+        <input id="inviteLink" readonly aria-label="Link undangan">
+        <button id="copyCode" class="secondary">SALIN LINK UNDANGAN</button>
+      </div>
+
+      <div class="section-line"><span>Pemain bergabung</span><b id="playerProgress">0 / 0</b></div>
+      <div id="playerList" class="player-list"></div>
+      <p id="modHint" class="muted small">Tunggu semua pemain masuk sebelum memulai permainan.</p>
+      <button class="primary" id="startGame">START GAME <span>⚔</span></button>
+
+      <section id="assignmentSection" class="moderator-section hidden">
+        <div class="section-line"><span>Player Role Assignment</span><span class="muted small">Moderator only</span></div>
+        <p class="muted small">Daftar role rahasia seluruh pemain. Jangan bagikan layar ini.</p>
+        <div class="table-wrap">
+          <table class="assignment-table">
+            <thead><tr><th>Pemain</th><th>Role</th><th>Tim</th><th>Kemampuan</th></tr></thead>
+            <tbody id="assignmentRows"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <section id="notesSection" class="moderator-section hidden">
+        <div class="section-line"><span>Moderator Night Notes</span><span id="notesSaveStatus" class="save-status">Belum ada perubahan</span></div>
+        <div class="night-toolbar">
+          <label>Malam ke-<input id="nightNumber" type="number" min="1" max="999" value="1"></label>
+          <button id="loadNightNote" class="secondary">BUKA CATATAN</button>
+        </div>
+        <textarea id="nightNotes" class="night-notes" placeholder="Catat kejadian malam ini di sini...&#10;&#10;Contoh:&#10;• Werewolf menyerang ...&#10;• Bodyguard melindungi ...&#10;• Seer menerawang ..."></textarea>
+        <p class="muted small">Catatan tersimpan otomatis. Setiap malam memiliki catatan tersendiri dan hanya dapat dilihat moderator.</p>
+      </section>
+
+      <section id="sessionControls" class="moderator-section hidden">
+        <div class="section-line"><span>Session Control</span></div>
+        <div class="control-grid">
+          <button id="resetGame" class="secondary">↻ RESET SESSION</button>
+          <button id="endGame" class="danger-button">■ END SESSION</button>
+        </div>
+        <p class="muted small">Reset akan mempertahankan pemain dan mengacak ulang role. End Session mengakhiri sesi secara permanen.</p>
+      </section>
+      <button class="text-button danger-text" id="newGame">Keluar dari panel moderator</button>
+    </section>
+
+    <section id="playerView" class="panel hidden">
+      <p class="eyebrow">PLAYER LOBBY</p><h2 id="playerWelcome">Selamat datang</h2>
+      <div id="waitingState" class="waiting">
+        <div class="pulse-moon">☾</div><h3>Menunggu moderator...</h3>
+        <p class="muted">Role kamu akan tersedia setelah moderator memulai permainan.</p>
+        <span id="playerLobbyCode" class="code-pill"></span>
+      </div>
+      <div id="roleReveal" class="role-reveal hidden">
+        <p class="eyebrow">YOUR SECRET ROLE</p><div class="role-symbol">✦</div>
+        <h2 id="revealedRole">—</h2><span id="revealedTeam" class="team-pill">—</span>
+        <p id="revealedDescription" class="description"></p>
+        <p class="private-note">Jaga rahasiamu. Jangan tunjukkan layar ini kepada pemain lain.</p>
+      </div>
+      <div id="endedState" class="waiting hidden">
+        <div class="pulse-moon">☽</div><h3>Session ended</h3>
+        <p class="muted">Moderator telah mengakhiri sesi ini. Role tidak lagi tersedia.</p>
+      </div>
+    </section>
+
+    <footer>Made for the village that never sleeps <span>✦</span></footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="app.js"></script>
+</body>
+</html>
