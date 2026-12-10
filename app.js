@@ -1,7 +1,7 @@
 // The Werewolf Lobby V2
 // Isi Project URL dan publishable/anon key dari Supabase > Project Settings > API.
-const SUPABASE_URL = "https://cciwqswkbkwrmuqnvtwf.supabase.co";
-const SUPABASE_ANON_KEY = "sb_publishable_FttvuJ3YWihR26b-W1UBbA_3gm43oYm";
+const SUPABASE_URL = "https://nkdncomzuktlcpaibxob.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_S7DiFqUU-mwlrkfPbtzkeg_AN5ukS7E";
 const client = (window.supabase && SUPABASE_URL.startsWith("https://") && !SUPABASE_ANON_KEY.startsWith("YOUR_"))
   ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
 
